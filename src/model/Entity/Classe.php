@@ -2,12 +2,13 @@
 class Classe{
      private int $id;
      private ?string $nomClasse; 
-     private ?array $Inscription;
+      private Etablissement $etablissement;
 
-     function __construct(int $id, string $nomClasse,array $Inscription ){
+
+     function __construct(int $id, string $nomClasse,  Etablissement $etablissement){
           $this-> id = $id;
           $this->nomClasse = $nomClasse;
-          $this->Inscription = $Inscription;
+      
 
      }
 
@@ -19,9 +20,28 @@ class Classe{
           return  $this->nomClasse ;
       }
 
-      public function getInscription(): array {
-         return $this->Inscription ;
-      }
+      public function getEtablissement(): Etablissement
+    {
+        return $this->etablissement;
+    }
+
+
+    public function setId(int $id): void
+    {
+        $this->id = $id;
+    }
+
+    public function setNomClasse(string $nom): void
+    {
+        $this->nomClasse = $nomClasse;
+    }
+
+    public function setEtablissement(Etablissement $etablissement): void
+    {
+        $this->etablissement = $etablissement;
+    }
+
+      
 }
 
 

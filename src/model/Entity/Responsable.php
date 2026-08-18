@@ -5,15 +5,14 @@ class Responsable{
     private ?string $nom;
     private ?string $prenom;
     private ?string $tel;
-    private ?array $Eleve;
+  
 
      
-    function __construct(int $id, string $nom, string $prenom, string $tel, array $Eleve){
+    function __construct(int $id, string $nom, string $prenom, string $tel,){
                 $this->id = $id; 
                 $this->nom = $nom;
                 $this->prenom =$prenom;
                 $this->tel = $tel;
-                $this->Eleve = $Eleve;
     } 
     
     public function getId(): int{
@@ -29,6 +28,26 @@ class Responsable{
 
     public function getTel():string{
         return $this->tel;
+    }
+
+     public function setId(int $id): void
+    {
+        $this->id = $id;
+    }
+
+    public function setNom(string $nom): void
+    {
+        $this->nom = $nom;
+    }
+
+     public function setPrenom(string $prenom): void
+    {
+        $this->prenom = $prenom;
+    }
+
+    public function setTelephone(string $tel): void
+    {
+        $this->tel = $tel;
     }
 
     

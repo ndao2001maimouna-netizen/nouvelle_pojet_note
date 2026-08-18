@@ -30,13 +30,12 @@ CREATE TABLE anneScolaires(
      annee INT 
 );
 
-CREATE TABLE inscriptions(
+CREATE Table inscriptions(
     id SERIAL PRIMARY KEY,
-    anneScolaire_id INT REFERENCES anneScolaires(id),
-     eleve_id INT REFERENCES eleves(id),
-     classe_id INT REFERENCES  classes(id)
-      responsable_id INT REFERENCES responsables(id), 
-
+    id_eleve int REFERENCES eleves(id),
+    id_annee int REFERENCES anneeScolaires(id),
+    id_classe int REFERENCES classes(id),
+    id_utilisateur int REFERENCES utilisateurs(id)
 );
 
 
@@ -44,18 +43,21 @@ CREATE TABLE utilisateurs(
     id SERIAL PRIMARY KEY,
     nom VARCHAR(50) NOT NULL,
     prenom VARCHAR(50) NOT NULL,
-    email VARCHAR(50) NOT NULL
+    email VARCHAR(50) NOT NULL,
+     role_id int REFERENCES roles(id)
 );
 
-CREATE TABLE role(
+CREATE TABLE roles(
     id SERIAL PRIMARY KEY,
     nomRole VARCHAR(50) NOT NULL,
-    utilisateur_id INT REFERENCES utilisateurs(id)
+   
 );
 
 CREATE TABLE transferes(
     id SERIAL PRIMARY KEY,
     ecoleEntrant VARCHAR(50) NOT NULL,
     ecoleSortant VARCHAR(50) NOT NULL,
+    statut varchar(30) check(statut in ('EN ATTENTE', 'INSCRIT', 'NON AFFECTE'))
 
 );
+

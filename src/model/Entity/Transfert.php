@@ -3,13 +3,14 @@ class transfere{
     private int $id;
     private string $ecoleEntrant;
     private string $ecoleSortant ;
-    private Inscription $inscription_id;
-
-    function __contruct(int $id, string $ecoleEntrant, string $ecoleSortant,  Inscription $inscription_id){
+    private Inscription $inscription;
+     private StatutTransfert $statut;
+    function __contruct(int $id, string $ecoleEntrant, string $ecoleSortant,  Inscription $inscription, StatutTransfert $statut){
          $this->id = $id;
          $this->ecoleEntrant = $ecoleEntrant;
          $this->ecoleSortant = $ecoleSortant;
-         $this->inscription_id = $inscription_id;
+         $this->inscription = $inscription;
+         $this->statut = $statut;
 
     }
 
@@ -26,7 +27,36 @@ class transfere{
     }
 
     public function getInscription (): Inscription {
-        return $this->inscription_id;
+        return $this->inscription;
+    }
+
+    public function getStatut(): StatutTransfert
+    {
+        return $this->statut;
+    }
+
+    public function setId(int $id): void
+    {
+        $this->id = $id;
+    }
+
+    public function setEcoleEntrant(string $ecoleEntrant): void
+    {
+        $this->ecoleEntrant = $ecoleEntrant;
+    }
+
+    public function setEtablissementSortant(string $ecoleSortant): void
+    {
+        $this->ecoleSortant = $ecoleSortant;
+    }
+
+     public function setStatut(StatutTransfert $statut): void
+    {
+        $this->statut = $statut;
+    }
+    public function setInscription(Inscription $inscription): void
+    {
+        $this->inscription = $inscription;
     }
 
 }

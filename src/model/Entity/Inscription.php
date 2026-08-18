@@ -2,18 +2,20 @@
 
 class Inscription{
     private int $id; 
-    private AnneeScolaire $anneScolaire_id;
-    private Eleve $eleve_id;
-    private Classe $classe_id ;
-    private ?array $transfere;
+    private AnneeScolaire $anneScolaire;
+    private Eleve $eleve;
+    private Classe $classe;
+    private Utilisatteur $utilisateur;
+  
+    
 
 
-    function __contruct(int $id, AnneeScolaire $anneScolaire_id, Eleve $eleve_id, Classe $classe_id, array $transfere){
+    function __contruct(int $id, AnneeScolaire $anneScolaire, Eleve $eleve, Classe $classe, Utilisatteur $utilisateur){
          $this->id = $id; 
-         $this->anneScolaire_id = $anneScolaire_id;
-         $this->eleve_id = $eleve_id;
-         $this->classe_id = $classe_id;
-         $this->transfere = $transfere;
+         $this->anneScolaire = $anneScolaire;
+         $this->eleve = $eleve;
+         $this->classe = $classe;
+         $this->utilisateur= $utilisateur;
 
         
     }
@@ -23,19 +25,46 @@ class Inscription{
     }
 
     public function getAnneeScolaire(): AnneeScolaire{
-         return $this->anneScolaire_id;
+         return $this->anneScolaire;
     }
      
-      public function getEleve_id(): Eleve{
-         return  $this->eleve_id ;
-    }
-
-     public function getClasse_id(): Classe{
-         return $this->classe_id;
+      public function getEleve(): Eleve{
+         return  $this->eleve;
     }
 
-     
-     
-     
+     public function getClasse(): Classe{
+         return $this->classe;
+    }
+
+      public function getUtilisatteur(): Utilisatteur{
+         return $this->utilisatteur;
+    }
+ 
+      public function setId(int $id): void
+    {
+        $this->id = $id;
+    }
+
+    public function setAnnescolaire(Annescolaire $annescolaire): void
+    {
+        $this->annescolaire = $annescolaire;
+    }
+
+    public function setEleve(Eleve $eleve): void
+    {
+        $this->eleve = $eleve;
+    }
+
+    public function setClasse(Classe $classe): void
+    {
+        $this->classe = $classe;
+    }
+
+    public function setUtilisateur(Utilisateur $utilisateur): void
+    {
+        $this->utilisateur = $utilisateur;
+    }
+
+    
 }
 

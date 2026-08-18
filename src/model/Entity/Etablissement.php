@@ -18,5 +18,15 @@ class Etablissement{
         return $this->$nomEtablissement;
 
     }
+
+       public function setId(int $id): void
+    {
+        $this->id = $id;
+    }
+
+    public function setNomEtablissement(string $nomEtablissement): void
+    {
+        $this->nom = $nom;
+    }
 }
 

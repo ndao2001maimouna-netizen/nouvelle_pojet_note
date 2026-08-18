@@ -3,12 +3,12 @@
 class Role{
     private int $id;
     private ?string  $nomRole;
-    private Utilisatteur $utilisateur_id;
+   
 
-    function __construct(int $id, string $nomRole, Utilisatteur $utilisateur_id){
+    function __construct(int $id, string $nomRole, Utilisatteur $utilisateur){
           $this-> id = $id;
           $this->nomRole = $nomRole;
-          $this->utilisateur_id = $utilisateur_id;
+          $this->utilisateur = $utilisateur;
 
      }
 
@@ -20,9 +20,15 @@ class Role{
           return   $this->nomRole;
       }
 
-      public function getUtilisatteur():  Utilisatteur {
-          return $this->utilisateur_id ;
-      }
+        public function setId(int $id): void
+    {
+        $this->id = $id;
+    }
+
+    public function setNomRole(string $nomRole): void
+    {
+        $this->nomRole = $nomRole;
+    }
 }
 
 
